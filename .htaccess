@@ -3,10 +3,10 @@ Options -Indexes
 RewriteEngine On
 RewriteBase /cms2.8/
 
-#SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
-#SetEnvIfNoCase ^Authorization$ "(.+)" HTTP_AUTHORIZATION=$1
-#RewriteCond %{HTTP:Authorization} ^(.*)
-#RewriteRule .* - [e=HTTP_AUTHORIZATION:%1
+# Pass Authorization header to PHP (required for FastCGI / mod_proxy_fcgi)
+SetEnvIf Authorization "(.+)" HTTP_AUTHORIZATION=$1
+RewriteCond %{HTTP:Authorization} ^(.+)$
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%1]
 
 RewriteRule ^robots\.txt$ core/robots.inc.php [L]
 

@@ -7,13 +7,13 @@ use \Firebase\JWT\JWT;
 function mxGetAuthorizationHeader()
 {
     $headers = null;
-    if (isset($_SERVER['Authorization'])) {
-        $headers = trim($_SERVER["Authorization"]);
-    } else  if (isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])) {
-        $headers = trim($_SERVER["REDIRECT_HTTP_AUTHORIZATION"]);
-    } else if (isset($_SERVER['HTTP_AUTHORIZATION'])) { //Nginx or fast CGI
-        $headers = trim($_SERVER["HTTP_AUTHORIZATION"]);
-    } elseif (function_exists('apache_request_headers')) {
+    foreach (array('HTTP_AUTHORIZATION', 'REDIRECT_HTTP_AUTHORIZATION', 'Authorization') as $key) {
+        if (!empty($_SERVER[$key])) {
+            $headers = trim($_SERVER[$key]);
+            break;
+        }
+    }
+    if ($headers === null && function_exists('apache_request_headers')) {
         $requestHeaders = apache_request_headers();
         // Server-side fix for bug in old Android versions (a nice side-effect of this fix means we don't care about capitalization for Authorization)
         $requestHeaders = array_combine(array_map('ucwords', array_keys($requestHeaders)), array_values($requestHeaders));
