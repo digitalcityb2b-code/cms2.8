@@ -1,0 +1,28 @@
+<IfModule mod_rewrite.c>
+Options -Indexes
+RewriteEngine On
+RewriteBase /cms2.8/
+
+#SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+#SetEnvIfNoCase ^Authorization$ "(.+)" HTTP_AUTHORIZATION=$1
+#RewriteCond %{HTTP:Authorization} ^(.*)
+#RewriteRule .* - [e=HTTP_AUTHORIZATION:%1
+
+RewriteRule ^robots\.txt$ core/robots.inc.php [L]
+
+# Do not rewrite real directories/files and protected paths
+RewriteCond %{REQUEST_URI} /test/ [OR]
+RewriteCond %{REQUEST_URI} /core/ [OR]
+RewriteCond %{REQUEST_URI} /lib/ [OR]
+RewriteCond %{REQUEST_URI} /xadmin/ [OR]
+RewriteCond %{REQUEST_URI} /uploads/ [OR]
+RewriteCond %{REQUEST_URI} /xsite/ [OR]
+RewriteCond %{REQUEST_URI} config\.js\.php [OR]
+RewriteCond %{REQUEST_URI} robots\.txt$
+RewriteRule ^ - [L]
+
+# Front-end pretty URLs -> xsite router
+RewriteRule ^(.*)$ xsite/$1 [L]
+#RewriteRule ^(.*)$ xadmin/$1 [L]
+#SetEnvIf Authorization .+ HTTP_AUTHORIZATION=$0
+</IfModule>

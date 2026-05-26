@@ -1,0 +1,124 @@
+ul.menu-list {
+    width: 100%;
+}
+
+ul.menu-list ul {
+    margin-left: 20px;
+    margin-top: 3px;
+}
+
+ul.menu-list li {
+    display: block;
+    margin-top: 3px;
+}
+
+ul.menu-list li div.drag {
+    display: flex;
+}
+
+ul.menu-list li div.drag:hover {
+    cursor: move;
+}
+ul.menu-list li div.drag > div{
+    display: inline-flex;
+    align-items: center;
+}
+ul.menu-list li div.drag > div.center{
+    justify-content: center;
+}
+ul.menu-list li div.drag > div.right{
+    justify-content: flex-end;
+}
+ul.menu-list li div.drag div.title {
+    flex: 0 0 300px;
+    padding: 6px;
+    margin-left: 3px;
+}
+
+ul.menu-list li li div.drag div.title {
+    flex: 0 0 280px;
+}
+
+ul.menu-list li li li div.drag div.title {
+    flex: 0 0 260px;
+}
+
+ul.menu-list li li li li div.drag div.title {
+    flex: 0 0 240px;
+}
+
+ul.menu-list li li li li li div.drag div.title {
+    flex: 0 0 220px;
+}
+
+ul.menu-list li li li li li li div.drag div.title {
+    flex: 0 0 200px;
+}
+
+ul.menu-list li div.drag div.item {
+    flex: 1;
+    padding: 6px;
+    margin-left: 3px;
+}
+
+ul.menu-list li div.drag div.uri {
+    padding: 6px;
+    flex: 4;
+    margin-left: 3px;
+}
+
+li.menu-highlight {
+    border: 1px dashed red !important;
+    background: rgba(232, 232, 232, 0.5);
+    min-height: 25px;
+}
+
+ul.menu-title {
+    width: 100%;
+    display: flex;
+}
+
+ul.menu-title li {
+    flex: 1;
+    padding: 6px;
+    margin-left: 3px;
+    font-weight: 500;
+    text-transform:uppercase;
+    align-items: center;
+
+}
+
+ul.menu-title li.uri {
+    flex: 4;
+}
+
+ul.menu-title li.title {
+    flex: 0 0 300px;
+}
+ul.menu-title li.center{
+    text-align: center;
+}
+
+div.veiw-edit {
+    position: relative;
+}
+
+div.veiw-edit div.ve-wrap {
+    display: none;
+    position: absolute;
+    left: 0px;
+    top: -32px;
+}
+
+ul.menu-list li>div.drag:hover>div.title>div.veiw-edit div.ve-wrap {
+    display: block;
+}
+
+ul.menu-list>li:first-child div.veiw-edit div.ve-wrap {
+    top: calc(100% + 7px);
+}
+
+ul.menu-list>li:first-child div.veiw-edit div.ve-wrap:after {
+    top: -7px;
+    transform: rotate(180deg);
+}

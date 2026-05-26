@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>DEMO</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+
+<body>
+  <!-- partial:index.partial.html -->
+  <!DOCTYPE html>
+  <html>
+
+  <head>
+    <title>Menu jQuery UI</title>
+    <!-- <link href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/themes/smoothness/jquery-ui.css"> -->
+    <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
+    <script src="https://ilikenwf.github.io/jquery.mjs.nestedSortable.js"></script> -->
+    <script src="../../lib/js/jquery-3.3.1.min.js"></script>
+    <script src="../../lib/js/jquery-ui/jquery-ui.min.js"></script>
+    <script src="jquery.mjs.nestedSortable.js"></script>
+
+  </head>
+
+  <body>
+    <ul class="menu-title">
+      <li class="title">Menu Title</li>
+      <li class="uri">Menu URI</li>
+      <li class="item">#ID</li>
+      <li class="item">Params</li>
+      <li class="item">Force Nav</li>
+      <li class="item">Hide Menu</li>
+      <li class="item">Order</li>
+  </ul>
+  <ul class="menu-list sortable">
+      <li id="menu-9">
+          <div class="drag">
+              <div class="title"> DEMOS </div>
+              <div class="uri"></div>
+              <div class="item"> 9 </div>
+              <div class="item"></div>
+              <div class="item"></div>
+              <div class="item"> 0 </div>
+              <div class="item"> 1 </div>
+          </div>
+      </li>
+      <li id="menu-4">
+          <div class="drag">
+              <div class="title"> Dashboard </div>
+              <div class="uri"> dashboard </div>
+              <div class="item"> 4 </div>
+              <div class="item"></div>
+              <div class="item"> list </div>
+              <div class="item"> 0 </div>
+              <div class="item"> 2 </div>
+          </div>
+      </li>
+      <li id="menu-7">
+          <div class="drag">
+              <div class="title"> Demo ac </div>
+              <div class="uri"> demo-ac </div>
+              <div class="item"> 7 </div>
+              <div class="item"></div>
+              <div class="item"></div>
+              <div class="item"> 0 </div>
+              <div class="item"> 3 </div>
+          </div>
+          <ul class="submenu-list">
+              <li id="menu-6">
+                  <div class="drag">
+                      <div class="title"> Demo </div>
+                      <div class="uri"> demo </div>
+                      <div class="item"> 6 </div>
+                      <div class="item"> </div>
+                      <div class="item"> </div>
+                      <div class="item"> 0 </div>
+                      <div class="item"> 4 </div>
+                  </div>
+              </li>
+          </ul>
+      </li>
+      <li id="menu-5">
+          <div class="drag">
+              <div class="title"> Category </div>
+              <div class="uri"> category </div>
+              <div class="item"> 5 </div>
+              <div class="item"></div>
+              <div class="item"></div>
+              <div class="item"> 0 </div>
+              <div class="item"> 5 </div>
+          </div>
+      </li>
+      <li id="menu-8">
+          <div class="drag">
+              <div class="title"> Page </div>
+              <div class="uri"> page </div>
+              <div class="item"> 8 </div>
+              <div class="item"></div>
+              <div class="item"></div>
+              <div class="item"> 0 </div>
+              <div class="item"> 6 </div>
+          </div>
+      </li>
+  </ul>
+    <!-- <ul class="menu-title">
+      <li class="title">Menu Title</li>
+      <li class="uri">Menu URI</li>
+      <li>#ID</li>
+      <li>Params</li>
+      <li>Order</li>
+      <li>Order</li>
+      <li>Order</li>
+    </ul>
+    <ul class="menu-list sortable">
+      <li id="menu-1">
+        <div class="drag">
+          <div class="title">menu 1</div>
+          <div class="uri">Seo URi</div>
+          <div class="item">menu 1</div>
+          <div class="item">menu 1</div>
+          <div class="item">menu 2</div>
+          <div class="item">menu 6</div>
+          <div class="item">menu 6</div>
+        </div>
+      </li>
+      <li id="menu-2">
+        <div class="drag">
+          <div class="title">menu 2</div>
+          <div class="uri">Seo URi</div>
+          <div class="item">menu 2</div>
+          <div class="item">menu 2</div>
+          <div class="item">menu 2</div>
+          <div class="item">menu 6</div>
+          <div class="item">menu 6</div>
+        </div>
+        <ul class="submenu-list">
+          <li id="menu-3">
+            <div class="drag">
+              <div class="title">menu 3</div>
+              <div class="uri">Seo URi</div>
+              <div class="item">menu 3</div>
+              <div class="item">menu 3</div>
+              <div class="item">menu 3</div>
+              <div class="item">menu 6</div>
+              <div class="item">menu 6</div>
+            </div>
+          </li>
+          <li id="menu-4">
+            <div class="drag">
+              <div class="title">submenu 4</div>
+              <div class="uri">Seo URi</div>
+              <div class="item">menu 4</div>
+              <div class="item">menu 4</div>
+              <div class="item">menu 4</div>
+              <div class="item">menu 6</div>
+              <div class="item">menu 6</div>
+            </div>
+          </li>
+        </ul>
+      </li>
+      <li id="menu-5">
+        <div class="drag">
+          <div class="title">menu 5</div>
+          <div class="uri">Seo URi</div>
+          <div class="item">menu 5</div>
+          <div class="item">menu 5</div>
+          <div class="item">menu 2</div>
+          <div class="item">menu 6</div>
+          <div class="item">menu 6</div>
+        </div>
+      </li>
+      <li id="menu-6">
+        <div class="drag">
+          <div class="title">menu 6</div>
+          <div class="uri">Seo URi</div>
+          <div class="item">menu 6</div>
+          <div class="item">menu 6</div>
+          <div class="item">menu 6</div>
+          <div class="item">menu 6</div>
+          <div class="item">menu 6</div>
+        </div>
+      </li>
+    </ul> -->
+    <p><input id="toArray" name="toArray" type="submit" value="To array"></p>
+    <script src="./script.js"></script>
+  </body>
+
+  </html>
