@@ -1,0 +1,229 @@
+<style>
+    /* Full-width block below admin user columns — overrides wrap-form float/scroll */
+    #ivProfileWrap.iv-profile-wrap {
+        display: none;
+        width: 100% !important;
+        max-width: 100%;
+        float: none !important;
+        clear: both;
+        margin: 16px 0 8px;
+        padding: 0 4px;
+        overflow: visible !important;
+        box-sizing: border-box;
+    }
+    #ivProfileWrap.iv-profile-wrap.is-visible {
+        display: block !important;
+    }
+
+    #ivProfileWrap .iv-profile-card {
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(13, 148, 136, 0.22);
+        border-radius: 12px;
+        padding: 20px 22px 24px;
+        box-shadow: 0 8px 28px rgba(15, 118, 110, 0.08);
+    }
+    body.dark #ivProfileWrap .iv-profile-card {
+        background: rgba(15, 23, 42, 0.55);
+        border-color: rgba(45, 212, 191, 0.2);
+    }
+
+    #ivProfileWrap .iv-profile-head {
+        margin-bottom: 20px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(13, 148, 136, 0.15);
+    }
+    #ivProfileWrap .iv-profile-title {
+        margin: 0 0 6px;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #0f766e;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+    #ivProfileWrap .iv-profile-sub {
+        margin: 0;
+        font-size: 1.2rem;
+        line-height: 1.5;
+        color: #64748b;
+    }
+
+    #ivProfileWrap .iv-block {
+        margin-bottom: 24px;
+    }
+    #ivProfileWrap .iv-block:last-child {
+        margin-bottom: 0;
+    }
+    #ivProfileWrap .iv-block-title {
+        margin: 0 0 6px;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #0d9488;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+    #ivProfileWrap .iv-block-hint {
+        margin: 0 0 14px;
+        font-size: 1.15rem;
+        color: #64748b;
+        line-height: 1.45;
+    }
+
+    /* Skills repeater — match job-posting ul.grp-set layout */
+    #ivProfileWrap .iv-skills-repeater .grp-wrap {
+        padding: 0;
+        margin: 0;
+    }
+    #ivProfileWrap .iv-skills-repeater .grp-set {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 8px;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        background: rgba(240, 253, 250, 0.8);
+        border: 1px solid #99f6e4;
+        border-radius: 8px;
+    }
+    #ivProfileWrap .iv-skills-repeater .grp-set li {
+        margin-bottom: 0 !important;
+        padding-right: 0 !important;
+    }
+    #ivProfileWrap .iv-skills-repeater .grp-set li.del-grp {
+        width: auto;
+        flex: 0 0 auto;
+    }
+    #ivProfileWrap .iv-skills-repeater .grp-set li:not(.del-grp) {
+        flex: 1 1 200px;
+    }
+    #ivProfileWrap .iv-skills-repeater .grp-set label {
+        font-size: 1.1rem;
+        color: #475569;
+    }
+    #ivProfileWrap .iv-skills-repeater .add-grp {
+        margin-top: 4px;
+    }
+
+    /* Slot picker */
+    #ivProfileWrap .iv-slots-legend {
+        margin-bottom: 12px;
+        font-size: 1.1rem;
+        color: #64748b;
+    }
+    #ivProfileWrap .iv-legend-box {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        margin-right: 6px;
+        vertical-align: middle;
+        border-radius: 4px;
+        background: #0d9488;
+        border: 1px solid #0d9488;
+    }
+
+    #ivProfileWrap .iv-days-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    #ivProfileWrap .iv-day-row {
+        display: grid;
+        grid-template-columns: 100px 1fr;
+        gap: 12px;
+        align-items: start;
+        padding: 12px 14px;
+        background: rgba(248, 250, 252, 0.9);
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+    }
+    body.dark #ivProfileWrap .iv-day-row {
+        background: rgba(30, 41, 59, 0.5);
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+    #ivProfileWrap .iv-day-label {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #334155;
+        padding-top: 6px;
+    }
+    body.dark #ivProfileWrap .iv-day-label {
+        color: #e2e8f0;
+    }
+    #ivProfileWrap .iv-hours {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    #ivProfileWrap .iv-hour-pill {
+        position: relative;
+        display: inline-flex;
+        margin: 0;
+        cursor: pointer;
+        user-select: none;
+    }
+    #ivProfileWrap .iv-hour-pill input {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+        pointer-events: none;
+    }
+    #ivProfileWrap .iv-hour-pill-text {
+        display: inline-block;
+        min-width: 52px;
+        padding: 8px 10px;
+        font-size: 1.15rem;
+        font-weight: 600;
+        text-align: center;
+        color: #475569;
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    body.dark #ivProfileWrap .iv-hour-pill-text {
+        background: rgba(15, 23, 42, 0.6);
+        border-color: rgba(255, 255, 255, 0.15);
+        color: #cbd5e1;
+    }
+    #ivProfileWrap .iv-hour-pill:hover .iv-hour-pill-text {
+        border-color: #0d9488;
+        color: #0f766e;
+    }
+    #ivProfileWrap .iv-hour-pill.is-on .iv-hour-pill-text,
+    #ivProfileWrap .iv-hour-pill input:checked + .iv-hour-pill-text {
+        background: #0d9488;
+        border-color: #0d9488;
+        color: #fff;
+        box-shadow: 0 2px 8px rgba(13, 148, 136, 0.35);
+    }
+
+    @media (max-width: 720px) {
+        #ivProfileWrap .iv-day-row {
+            grid-template-columns: 1fr;
+        }
+        #ivProfileWrap .iv-day-label {
+            padding-top: 0;
+        }
+    }
+
+    .iv-migration-notice {
+        clear: both;
+        width: 100%;
+        margin: 12px 4px;
+        padding: 12px 16px;
+        background: #fff7ed;
+        border: 1px solid #fdba74;
+        border-radius: 8px;
+        font-size: 13px;
+        color: #9a3412;
+        box-sizing: border-box;
+    }
+    .iv-migration-notice code { font-size: 12px; }
+
+    form#frmAddEdit .iv-form-clear {
+        clear: both;
+        width: 100%;
+        height: 0;
+        overflow: hidden;
+    }
+</style>

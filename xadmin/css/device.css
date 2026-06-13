@@ -4,7 +4,7 @@ ul.tbl-form li .mx-list.c2 li,
 div.grp-wrap > ul li .mx-list.c2 li{ width:auto;}
 body{font-size: 1.2rem;}
 h1.pg-ttl{font-size: 1.2rem; padding-left: 0; max-width: 146px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;}
-a.logo{height: 32px; width: 66px;}
+a.logo{height: 32px; width: 118px; max-width: 38vw;}
 /* ========== COMMON END ========== */
 
 div.header label, .fa-th{margin-top:10px;}

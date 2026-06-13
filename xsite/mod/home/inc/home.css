@@ -1,0 +1,1258 @@
+/* ========================================================================
+   Veridian Careers — Home (job listings) redesign
+   Scope:   xsite/mod/home/x-home.php
+   ======================================================================== */
+
+:root {
+    --vj-bg:           #f6f7fb;
+    --vj-bg-soft:      #eef1f7;
+    --vj-surface:      #ffffff;
+    --vj-surface-2:    #fbfbfd;
+    --vj-border:       #e6e8ee;
+    --vj-border-strong:#d8dce5;
+    --vj-text:         #333c4e;
+    --vj-text-muted:   #5b6478;
+    --vj-text-soft:    #8a93a6;
+
+    --vj-brand:        #0d9488;
+    --vj-brand-2:      #2563eb;
+    --vj-brand-soft:   #f0fdfa;
+    --vj-accent:       #2dd4bf;
+    --vj-brand-text:   #333c4e;
+    --vj-success:      #10b981;
+    --vj-warn:         #f59e0b;
+
+    --vj-shadow-sm:    0 1px 2px rgba(15, 23, 42, .06);
+    --vj-shadow:       0 8px 24px -12px rgba(15, 23, 42, .18), 0 2px 6px rgba(15, 23, 42, .04);
+    --vj-shadow-lg:    0 24px 48px -20px rgba(15, 23, 42, .25);
+
+    --vj-radius-sm:    8px;
+    --vj-radius:       14px;
+    --vj-radius-lg:    20px;
+    --vj-radius-xl:    28px;
+
+    --vj-trans:        180ms cubic-bezier(.4, 0, .2, 1);
+
+    --vj-content:      1200px;
+}
+
+/* ---------- Base ---------- */
+.veridian-jobs {
+    box-sizing: border-box;
+    background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(45, 212, 191, .22) 0%, transparent 60%),
+        radial-gradient(900px 500px at 110% 0%, rgba(37, 99, 235, .12) 0%, transparent 55%),
+        var(--vj-bg);
+    color: var(--vj-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI",
+                 Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    padding: 32px 20px 80px;
+}
+.veridian-jobs *,
+.veridian-jobs *::before,
+.veridian-jobs *::after { box-sizing: inherit; }
+
+.veridian-jobs a { color: var(--vj-brand); text-decoration: none; }
+.veridian-jobs a:hover { text-decoration: underline; }
+
+/* ---------- Hero / Page header ---------- */
+.veridian-jobs .page-header {
+    max-width: var(--vj-content);
+    margin: 0 auto 32px;
+    padding: 40px 36px;
+    background: linear-gradient(135deg,
+        rgba(255,255,255,.85) 0%,
+        rgba(255,255,255,.55) 100%);
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: var(--vj-radius-xl);
+    box-shadow: var(--vj-shadow);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    position: relative;
+    overflow: hidden;
+}
+.veridian-jobs .page-header::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    background:
+        radial-gradient(420px 200px at 0% 0%,  rgba(13,148,136,.12), transparent 70%),
+        radial-gradient(420px 200px at 100% 100%, rgba(37,99,235,.10), transparent 70%);
+    pointer-events: none;
+}
+.veridian-jobs .logo-row {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+.veridian-jobs .logo-img {
+    display: block;
+    height: 52px;
+    width: auto;
+    max-width: min(320px, 100%);
+    object-fit: contain;
+    object-position: left center;
+}
+.veridian-jobs .page-tagline {
+    margin-top: 22px;
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: var(--vj-text);
+    max-width: 760px;
+    position: relative;
+}
+.veridian-jobs .page-tagline .accent {
+    background: linear-gradient(90deg, var(--vj-brand) 0%, var(--vj-accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.veridian-jobs .page-subhead {
+    margin-top: 12px;
+    font-size: 15.5px;
+    color: var(--vj-text-muted);
+    max-width: 680px;
+    position: relative;
+}
+
+/* Stats strip */
+.veridian-jobs .stats-strip {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    position: relative;
+}
+.veridian-jobs .stat-card {
+    background: rgba(255,255,255,.9);
+    border: 1px solid var(--vj-border);
+    border-radius: var(--vj-radius);
+    padding: 16px 18px;
+    box-shadow: var(--vj-shadow-sm);
+    transition: transform var(--vj-trans), box-shadow var(--vj-trans);
+}
+.veridian-jobs .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--vj-shadow);
+}
+.veridian-jobs .stat-num {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: var(--vj-text);
+}
+.veridian-jobs .stat-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--vj-text-soft);
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+/* ---------- Sticky filter / platform nav ---------- */
+.veridian-jobs .platform-nav {
+    max-width: var(--vj-content);
+    margin: 0 auto 28px;
+    position: sticky;
+    top: 12px;
+    z-index: 20;
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--vj-border);
+    border-radius: 999px;
+    padding: 8px;
+    box-shadow: var(--vj-shadow);
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.veridian-jobs .platform-nav::-webkit-scrollbar { display: none; }
+.veridian-jobs .chip {
+    flex: 0 0 auto;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--vj-text-muted);
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all var(--vj-trans);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.veridian-jobs .chip:hover {
+    background: var(--vj-bg-soft);
+    color: var(--vj-text);
+}
+.veridian-jobs .chip.is-active {
+    background: linear-gradient(135deg, var(--vj-brand) 0%, var(--vj-brand-2) 100%);
+    color: #fff;
+    box-shadow: 0 8px 18px -8px rgba(13, 148, 136, .6);
+}
+.veridian-jobs .chip .count {
+    background: rgba(15, 23, 42, .08);
+    color: inherit;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+.veridian-jobs .chip.is-active .count {
+    background: rgba(255,255,255,.22);
+}
+
+/* ---------- Platform / section header ---------- */
+.veridian-jobs .platform-section {
+    max-width: var(--vj-content);
+    margin: 0 auto 44px;
+    scroll-margin-top: 90px;
+}
+.veridian-jobs .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 8px 0 18px;
+}
+.veridian-jobs .section-divider h2 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: var(--vj-text);
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+.veridian-jobs .section-divider h2 .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--vj-brand), var(--vj-accent));
+    box-shadow: 0 0 0 4px rgba(13, 148, 136, .12);
+}
+.veridian-jobs .section-divider .pill {
+    font-size: 12px;
+    color: var(--vj-text-muted);
+    background: var(--vj-surface);
+    border: 1px solid var(--vj-border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+.veridian-jobs .section-divider .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--vj-border), transparent);
+}
+
+/* ---------- Cards grid ---------- */
+.veridian-jobs .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 22px;
+}
+
+.veridian-jobs .card {
+    --card-accent: var(--vj-brand);
+    --card-accent-2: var(--vj-brand-2);
+    background: var(--vj-surface);
+    border: 1px solid var(--vj-border);
+    border-radius: var(--vj-radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform var(--vj-trans), box-shadow var(--vj-trans),
+                border-color var(--vj-trans);
+    box-shadow: var(--vj-shadow-sm);
+}
+.veridian-jobs .card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--card-accent), var(--card-accent-2));
+    opacity: .9;
+}
+.veridian-jobs .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--vj-shadow-lg);
+    border-color: var(--vj-border-strong);
+}
+
+/* Card header */
+.veridian-jobs .card-header {
+    padding: 22px 22px 18px 26px;
+    background:
+        linear-gradient(180deg,
+            color-mix(in srgb, var(--card-accent) 7%, white) 0%,
+            #ffffff 100%);
+    border-bottom: 1px solid var(--vj-border);
+    position: relative;
+}
+@supports not (background: color-mix(in srgb, red, blue)) {
+    .veridian-jobs .card-header {
+        background: linear-gradient(180deg, var(--vj-bg-soft) 0%, #ffffff 100%);
+    }
+}
+.veridian-jobs .card-company {
+    font-size: 12.5px;
+    color: var(--vj-text-muted);
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+.veridian-jobs .card-title {
+    margin-top: 6px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    color: var(--vj-text);
+    line-height: 1.3;
+}
+.veridian-jobs .card-tagline-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: var(--card-accent);
+    background: color-mix(in srgb, var(--card-accent) 10%, white);
+    border: 1px solid color-mix(in srgb, var(--card-accent) 25%, white);
+}
+@supports not (background: color-mix(in srgb, red, blue)) {
+    .veridian-jobs .card-tagline-badge {
+        background: var(--vj-brand-soft);
+        border-color: #dbe3ff;
+        color: var(--vj-brand);
+    }
+}
+
+/* Card body */
+.veridian-jobs .card-body {
+    padding: 20px 22px 8px 26px;
+    flex: 1;
+}
+.veridian-jobs .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.veridian-jobs .info-pill {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--vj-radius-sm);
+    background: var(--vj-surface-2);
+    border: 1px solid var(--vj-border);
+    transition: background var(--vj-trans);
+}
+.veridian-jobs .info-pill:hover { background: var(--vj-bg-soft); }
+.veridian-jobs .info-pill .ic {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: var(--vj-brand-soft);
+    color: var(--vj-brand);
+    font-size: 16px;
+}
+.veridian-jobs .info-pill-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--vj-text-soft);
+    font-weight: 600;
+}
+.veridian-jobs .info-pill-value {
+    font-size: 13.5px;
+    color: var(--vj-text);
+    font-weight: 600;
+    margin-top: 2px;
+    line-height: 1.35;
+}
+
+.veridian-jobs .card-section-sep {
+    border: none;
+    border-top: 1px dashed var(--vj-border);
+    margin: 18px 0 14px;
+}
+.veridian-jobs .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--vj-text-muted);
+    margin-bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.veridian-jobs .snapshot-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+.veridian-jobs .snapshot-list li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 13.5px;
+    color: var(--vj-text);
+    line-height: 1.5;
+}
+.veridian-jobs .snapshot-list li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 8px;
+    width: 8px; height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--card-accent), var(--card-accent-2));
+}
+
+.veridian-jobs .skills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.veridian-jobs .skill-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--vj-bg-soft);
+    border: 1px solid var(--vj-border);
+    color: var(--vj-text);
+    transition: all var(--vj-trans);
+}
+.veridian-jobs .skill-tag:hover {
+    background: var(--vj-brand-soft);
+    border-color: #dbe3ff;
+    color: var(--vj-brand);
+    transform: translateY(-1px);
+}
+
+.veridian-jobs .why-list {
+    display: grid;
+    gap: 8px;
+}
+.veridian-jobs .why-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--vj-text);
+    line-height: 1.5;
+}
+.veridian-jobs .why-item .wi {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--card-accent) 12%, white);
+    color: var(--card-accent);
+    font-size: 13px;
+    margin-top: 1px;
+}
+@supports not (background: color-mix(in srgb, red, blue)) {
+    .veridian-jobs .why-item .wi {
+        background: var(--vj-brand-soft);
+        color: var(--vj-brand);
+    }
+}
+
+/* Card footer */
+.veridian-jobs .card-footer {
+    margin-top: auto;
+    padding: 16px 22px 18px 26px;
+    background: var(--vj-surface-2);
+    border-top: 1px solid var(--vj-border);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+        "ic meta badge"
+        "btn btn btn";
+    align-items: center;
+    gap: 10px 12px;
+}
+.veridian-jobs .card-footer .cta-icon  { grid-area: ic; }
+.veridian-jobs .card-footer .cta-meta  { grid-area: meta; min-width: 0; }
+.veridian-jobs .card-footer .positions-badge { grid-area: badge; }
+.veridian-jobs .card-footer .apply-btn { grid-area: btn; }
+.veridian-jobs .card-footer .cta-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--card-accent), var(--card-accent-2));
+    color: #fff;
+    font-size: 15px;
+    box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--card-accent) 70%, transparent);
+}
+@supports not (background: color-mix(in srgb, red, blue)) {
+    .veridian-jobs .card-footer .cta-icon {
+        box-shadow: 0 6px 14px -6px rgba(13,148,136,.5);
+    }
+}
+.veridian-jobs .card-footer .cta-text {
+    font-size: 12px;
+    color: var(--vj-text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+.veridian-jobs .card-footer .cta-email {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--vj-text);
+    word-break: break-all;
+}
+.veridian-jobs .card-footer .cta-email:hover {
+    color: var(--card-accent);
+    text-decoration: none;
+}
+.veridian-jobs .positions-badge {
+    justify-self: end;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--vj-success), #34d399);
+    color: #fff;
+    box-shadow: 0 6px 14px -6px rgba(16,185,129,.55);
+    letter-spacing: .02em;
+}
+
+/* "Apply Now" CTA on each card */
+.veridian-jobs .apply-btn {
+    width: 100%;
+    margin-top: 4px;
+    padding: 11px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .01em;
+    color: #fff;
+    background: linear-gradient(135deg, var(--card-accent), var(--card-accent-2));
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--card-accent) 70%, transparent);
+    transition: transform var(--vj-trans), box-shadow var(--vj-trans), filter var(--vj-trans);
+    font-family: inherit;
+}
+@supports not (background: color-mix(in srgb, red, blue)) {
+    .veridian-jobs .apply-btn {
+        box-shadow: 0 8px 18px -10px rgba(13,148,136,.55);
+    }
+}
+.veridian-jobs .apply-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+.veridian-jobs .apply-btn:active {
+    transform: translateY(0);
+}
+.veridian-jobs .apply-btn:focus-visible {
+    outline: 2px solid var(--card-accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Empty state ---------- */
+.veridian-jobs .vj-empty {
+    max-width: 560px;
+    margin: 40px auto;
+    padding: 48px 32px;
+    background: var(--vj-surface);
+    border: 1px dashed var(--vj-border-strong);
+    border-radius: var(--vj-radius-lg);
+    text-align: center;
+    color: var(--vj-text-muted);
+    font-size: 15px;
+    box-shadow: var(--vj-shadow-sm);
+}
+.veridian-jobs .vj-empty .ic {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--vj-brand-soft), #ecfeff);
+    color: var(--vj-brand);
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+}
+.veridian-jobs .vj-empty h3 {
+    font-size: 18px;
+    color: var(--vj-text);
+    margin: 0 0 6px;
+    font-weight: 700;
+}
+
+/* ---------- Theme variants (accents per card) ---------- */
+.veridian-jobs .theme-cloud      { --card-accent: #0ea5e9; --card-accent-2: #2563eb; }
+.veridian-jobs .theme-database   { --card-accent: #7c3aed; --card-accent-2: #c026d3; }
+.veridian-jobs .theme-react      { --card-accent: #06b6d4; --card-accent-2: #0ea5e9; }
+.veridian-jobs .theme-dotnet     { --card-accent: #6366f1; --card-accent-2: #8b5cf6; }
+.veridian-jobs .theme-qa         { --card-accent: #f59e0b; --card-accent-2: #ef4444; }
+.veridian-jobs .theme-infra-qa   { --card-accent: #ea580c; --card-accent-2: #db2777; }
+.veridian-jobs .theme-platform   { --card-accent: #10b981; --card-accent-2: #059669; }
+.veridian-jobs .theme-arch       { --card-accent: #475569; --card-accent-2: #0f172a; }
+.veridian-jobs .theme-app-eng    { --card-accent: #ec4899; --card-accent-2: #f43f5e; }
+.veridian-jobs .theme-linux      { --card-accent: #f59e0b; --card-accent-2: #d97706; }
+
+/* ---------- Animations ---------- */
+@keyframes vjFadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.veridian-jobs .card {
+    animation: vjFadeUp 420ms cubic-bezier(.4,0,.2,1) both;
+}
+.veridian-jobs .cards-grid .card:nth-child(1) { animation-delay: 40ms; }
+.veridian-jobs .cards-grid .card:nth-child(2) { animation-delay: 100ms; }
+.veridian-jobs .cards-grid .card:nth-child(3) { animation-delay: 160ms; }
+.veridian-jobs .cards-grid .card:nth-child(4) { animation-delay: 220ms; }
+.veridian-jobs .cards-grid .card:nth-child(5) { animation-delay: 280ms; }
+.veridian-jobs .cards-grid .card:nth-child(n+6) { animation-delay: 320ms; }
+
+/* Filter hide animation */
+.veridian-jobs .platform-section.is-hidden {
+    display: none;
+}
+
+/* ========================================================================
+   Apply-Now modal + form
+   ======================================================================== */
+
+.vj-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI",
+                 Roboto, Helvetica, Arial, sans-serif;
+    color: var(--vj-text);
+}
+.vj-modal.is-open {
+    display: flex;
+    animation: vjModalFade 180ms ease-out;
+}
+@keyframes vjModalFade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.vj-modal *,
+.vj-modal *::before,
+.vj-modal *::after { box-sizing: border-box; }
+
+.vj-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, .55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+.vj-modal-dialog {
+    position: relative;
+    width: min(720px, 100%);
+    max-height: calc(100vh - 48px);
+    background: var(--vj-surface);
+    border-radius: var(--vj-radius-lg);
+    box-shadow: 0 30px 80px -20px rgba(15, 23, 42, .45);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    animation: vjModalRise 220ms cubic-bezier(.4,0,.2,1);
+}
+@keyframes vjModalRise {
+    from { transform: translateY(10px) scale(.985); opacity: 0; }
+    to   { transform: translateY(0)    scale(1);    opacity: 1; }
+}
+
+.vj-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255,255,255,.85);
+    color: var(--vj-text);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2;
+    transition: background var(--vj-trans), transform var(--vj-trans);
+}
+.vj-modal-close:hover { background: var(--vj-bg-soft); transform: rotate(90deg); }
+
+/* Modal header */
+.vj-modal-header {
+    padding: 28px 28px 20px;
+    background:
+        radial-gradient(500px 220px at 0% 0%, rgba(13,148,136,.10), transparent 70%),
+        radial-gradient(500px 220px at 100% 0%, rgba(6,182,212,.10), transparent 70%),
+        var(--vj-surface);
+    border-bottom: 1px solid var(--vj-border);
+}
+.vj-modal-eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-weight: 700;
+    color: var(--vj-brand);
+    margin-bottom: 6px;
+}
+.vj-modal-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    margin: 0 50px 6px 0;
+    color: var(--vj-text);
+    line-height: 1.25;
+}
+.vj-modal-meta {
+    font-size: 13px;
+    color: var(--vj-text-muted);
+    font-weight: 600;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+.vj-modal-meta .sep { color: var(--vj-text-soft); }
+.vj-modal-meta span:empty { display: none; }
+.vj-modal-meta span:empty + .sep { display: none; }
+
+/* Modal body */
+.vj-modal-body {
+    padding: 22px 28px 26px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* ---------- Form (overrides for mxForm output) ---------- */
+.vj-apply-form .tbl-form {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+}
+.vj-apply-form .tbl-form > li {
+    list-style: none;
+    margin: 0;
+}
+/* Full-width rows */
+.vj-apply-form .tbl-form > li:has(textarea),
+.vj-apply-form .tbl-form > li:has(.mx-file-upload),
+.vj-apply-form .tbl-form > li:has(input[name="fullName"]),
+.vj-apply-form .tbl-form > li:has(input[name="currentLocation"]),
+.vj-apply-form .tbl-form > li:has(input[name="linkedinUrl"]),
+.vj-apply-form .tbl-form > li:has(input[name="githubUrl"]),
+.vj-apply-form .tbl-form > li:has(ul.mx-list[xtype="checkbox"]),
+.vj-apply-form .tbl-form > li.vj-form-actions {
+    grid-column: 1 / -1;
+}
+
+.vj-apply-form .tbl-form > li > label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--vj-text-muted);
+    margin-bottom: 6px;
+    letter-spacing: .01em;
+}
+.vj-apply-form .tbl-form > li > label em {
+    color: #ef4444;
+    font-style: normal;
+    margin-left: 2px;
+}
+.vj-apply-form .info {
+    display: block;
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: var(--vj-text-soft);
+    font-weight: 500;
+}
+
+/* Inputs */
+.vj-apply-form input[type="text"],
+.vj-apply-form input[type="email"],
+.vj-apply-form input[type="tel"],
+.vj-apply-form input[type="url"],
+.vj-apply-form textarea,
+.vj-apply-form select {
+    width: 100%;
+    padding: 11px 13px;
+    font-size: 14px;
+    color: var(--vj-text);
+    background: var(--vj-surface-2);
+    border: 1px solid var(--vj-border);
+    border-radius: 10px;
+    font-family: inherit;
+    transition: border-color var(--vj-trans), background var(--vj-trans), box-shadow var(--vj-trans);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.vj-apply-form input[type="text"]::placeholder,
+.vj-apply-form textarea::placeholder {
+    color: var(--vj-text-soft);
+}
+.vj-apply-form input:focus,
+.vj-apply-form textarea:focus,
+.vj-apply-form select:focus {
+    border-color: var(--vj-brand);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(13,148,136,.10);
+}
+.vj-apply-form textarea { resize: vertical; min-height: 96px; }
+
+/* mxForm wraps selects in .select-box */
+.vj-apply-form .select-box {
+    position: relative;
+}
+.vj-apply-form .select-box::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--vj-text-muted);
+    border-bottom: 2px solid var(--vj-text-muted);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+}
+.vj-apply-form .select-box select { padding-right: 36px; cursor: pointer; }
+
+/* Single checkbox (willingToRelocate) — mxForm renders ul.mx-list with one li > i.chk */
+.vj-apply-form ul.mx-list[xtype="checkbox"] {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.vj-apply-form ul.mx-list[xtype="checkbox"] > li {
+    list-style: none;
+}
+.vj-apply-form ul.mx-list[xtype="checkbox"] i.chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--vj-surface-2);
+    border: 1px solid var(--vj-border);
+    border-radius: 10px;
+    cursor: pointer;
+    font-style: normal;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--vj-text);
+    transition: background var(--vj-trans), border-color var(--vj-trans);
+}
+.vj-apply-form ul.mx-list[xtype="checkbox"] i.chk:hover {
+    background: var(--vj-brand-soft);
+    border-color: #dbe3ff;
+}
+.vj-apply-form ul.mx-list[xtype="checkbox"] input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--vj-brand);
+    cursor: pointer;
+}
+.vj-apply-form ul.mx-list[xtype="checkbox"] em { display: none; }
+
+/* File upload widget (mx-file-upload) */
+.vj-apply-form .mx-file-upload {
+    background: var(--vj-surface-2);
+    border: 1.5px dashed var(--vj-border-strong);
+    border-radius: 12px;
+    padding: 16px;
+    transition: border-color var(--vj-trans), background var(--vj-trans);
+}
+.vj-apply-form .mx-file-upload:hover {
+    border-color: var(--vj-brand);
+    background: var(--vj-brand-soft);
+}
+.vj-apply-form .mx-file-upload .drop {
+    position: relative;
+    text-align: center;
+    padding: 16px 12px;
+}
+.vj-apply-form .mx-file-upload .drop a {
+    display: inline-block;
+    padding: 8px 18px;
+    background: linear-gradient(135deg, var(--vj-brand), var(--vj-brand-2));
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 999px;
+    text-decoration: none;
+    line-height: 1.7;
+    cursor: pointer;
+    box-shadow: 0 8px 16px -8px rgba(13,148,136,.55);
+}
+.vj-apply-form .mx-file-upload .drop input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+/* When the widget already has a file we shrink the drop zone a bit */
+.vj-apply-form .mx-file-upload.has-files {
+    border-style: solid;
+    border-color: var(--vj-success);
+    background: #ecfdf5;
+}
+.vj-apply-form .mx-file-upload.has-files:hover {
+    border-color: var(--vj-success);
+    background: #d1fae5;
+}
+.vj-apply-form .mx-file-upload.has-files .drop {
+    padding: 10px 12px;
+}
+.vj-apply-form .mx-file-upload.has-files .drop a {
+    background: var(--vj-text);
+    box-shadow: none;
+}
+.vj-apply-form .mx-file-upload.has-files .drop a::after {
+    content: " a different file";
+    font-weight: 500;
+    opacity: .85;
+}
+
+.vj-apply-form .mx-file-upload ul {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.vj-apply-form .mx-file-upload ul:empty { display: none; }
+.vj-apply-form .mx-file-upload ul li {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid #d1fae5;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--vj-text);
+    box-shadow: 0 2px 6px -3px rgba(15,23,42,.10);
+    animation: vjFileFadeIn 220ms ease-out both;
+}
+@keyframes vjFileFadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Filename chip injected by JS */
+.vj-apply-form .vj-file-chip {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+.vj-apply-form .vj-file-ext {
+    flex: 0 0 auto;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    color: #fff;
+    background: linear-gradient(135deg, var(--vj-brand), var(--vj-brand-2));
+    padding: 4px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    min-width: 38px;
+    text-align: center;
+}
+.vj-apply-form .vj-file-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--vj-text);
+    font-weight: 600;
+}
+
+/* Hide the CMS's empty <a> file-preview tag for non-image files. */
+.vj-apply-form .mx-file-upload ul li > a[fType] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.vj-apply-form .mx-file-upload ul li > a[fType="other"] {
+    display: none;
+}
+.vj-apply-form .mx-file-upload ul li > a[fType="image"] img {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Remove (×) button */
+.vj-apply-form .mx-file-upload ul li a.del {
+    order: 99;            /* keep × at the right edge */
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    text-align: center;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-weight: 800;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background var(--vj-trans), transform var(--vj-trans);
+}
+.vj-apply-form .mx-file-upload ul li a.del::before { content: "\00d7"; }
+.vj-apply-form .mx-file-upload ul li a.del:hover {
+    background: #fecaca;
+    transform: scale(1.08);
+}
+
+/* Inline server validation errors (mxValidate adds `.err` and a `<p class="e">`) */
+.vj-apply-form .err input,
+.vj-apply-form .err textarea,
+.vj-apply-form .err select,
+.vj-apply-form .err .select-box,
+.vj-apply-form .err .mx-file-upload,
+.vj-apply-form .err ul.mx-list i.chk {
+    border-color: #ef4444 !important;
+    background: #fef2f2;
+    box-shadow: 0 0 0 3px rgba(239,68,68,.12);
+}
+.vj-apply-form p.e {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+/* CAPTCHA row */
+.vj-apply-form .vj-captcha-row {
+    grid-column: 1 / -1;
+}
+.vj-apply-form .vj-captcha-box {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    background: var(--vj-surface-2);
+    border: 1px solid var(--vj-border);
+    border-radius: 10px;
+    padding: 8px 8px 8px 14px;
+    transition: border-color var(--vj-trans), box-shadow var(--vj-trans);
+}
+.vj-apply-form .vj-captcha-box:focus-within {
+    border-color: var(--vj-brand);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(13,148,136,.10);
+}
+.vj-apply-form .vj-captcha-question {
+    align-self: center;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    color: var(--vj-text);
+    background: linear-gradient(135deg, var(--vj-brand-soft), #ecfeff);
+    border: 1px solid #dbe3ff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    user-select: none;
+    min-width: 110px;
+    text-align: center;
+}
+.vj-apply-form .vj-captcha-input {
+    flex: 1 1 auto;
+    background: transparent;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 6px 4px !important;
+    font-size: 15px !important;
+    font-weight: 600;
+}
+.vj-apply-form .vj-captcha-input:focus {
+    outline: none;
+    background: transparent !important;
+}
+.vj-apply-form .vj-captcha-refresh {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    align-self: center;
+    border-radius: 999px;
+    border: 1px solid var(--vj-border);
+    background: #fff;
+    color: var(--vj-text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    transition: background var(--vj-trans), color var(--vj-trans), transform 400ms ease;
+    font-family: inherit;
+}
+.vj-apply-form .vj-captcha-refresh:hover {
+    background: var(--vj-brand-soft);
+    color: var(--vj-brand);
+    border-color: #dbe3ff;
+}
+.vj-apply-form .vj-captcha-refresh.is-spinning {
+    transform: rotate(360deg);
+}
+
+/* Action row */
+.vj-apply-form .vj-form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    padding-top: 8px;
+    border-top: 1px dashed var(--vj-border);
+    margin-top: 6px;
+}
+
+.vj-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none;
+    transition: transform var(--vj-trans), filter var(--vj-trans),
+                background var(--vj-trans), border-color var(--vj-trans);
+}
+.vj-btn-primary {
+    background: linear-gradient(135deg, var(--vj-brand), var(--vj-brand-2));
+    color: #fff;
+    box-shadow: 0 8px 18px -10px rgba(13,148,136,.6);
+}
+.vj-btn-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+    text-decoration: none;
+}
+.vj-btn.is-disabled,
+.vj-btn[aria-disabled="true"] {
+    background: var(--vj-bg-soft);
+    color: var(--vj-text-soft);
+    box-shadow: none;
+    cursor: not-allowed;
+    pointer-events: none;
+    filter: none;
+    transform: none;
+}
+.vj-btn-secondary {
+    background: var(--vj-bg-soft);
+    color: var(--vj-text);
+    border-color: var(--vj-border);
+}
+.vj-btn-secondary:hover {
+    background: var(--vj-surface);
+    border-color: var(--vj-border-strong);
+}
+
+/* Modal success state */
+.vj-modal-success {
+    text-align: center;
+    padding: 30px 8px 16px;
+}
+.vj-modal-success .vj-success-ic {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 16px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--vj-success), #34d399);
+    color: #fff;
+    font-size: 36px;
+    font-weight: 700;
+    box-shadow: 0 16px 30px -14px rgba(16,185,129,.55);
+}
+.vj-modal-success h3 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--vj-text);
+    letter-spacing: -.01em;
+}
+.vj-modal-success p {
+    margin: 0 0 18px;
+    color: var(--vj-text-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Prevent body scroll while modal open */
+body.vj-modal-open { overflow: hidden; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 880px) {
+    .veridian-jobs { padding: 20px 14px 60px; }
+    .veridian-jobs .page-header { padding: 28px 22px; border-radius: 22px; }
+    .veridian-jobs .page-tagline { font-size: 26px; }
+    .veridian-jobs .cards-grid { grid-template-columns: 1fr; gap: 16px; }
+    .veridian-jobs .platform-nav { top: 8px; }
+}
+@media (max-width: 720px) {
+    .vj-apply-form .tbl-form { grid-template-columns: 1fr; }
+    .vj-modal { padding: 12px; }
+    .vj-modal-header { padding: 22px 22px 16px; }
+    .vj-modal-body { padding: 18px 22px 22px; }
+    .vj-modal-title { font-size: 19px; margin-right: 44px; }
+}
+@media (max-width: 480px) {
+    .veridian-jobs .info-grid { grid-template-columns: 1fr; }
+    .veridian-jobs .page-tagline { font-size: 22px; }
+    .veridian-jobs .stat-num { font-size: 22px; }
+    .vj-apply-form .vj-form-actions { flex-direction: column-reverse; }
+    .vj-apply-form .vj-form-actions .vj-btn { width: 100%; justify-content: center; }
+}

@@ -43,12 +43,12 @@ div.select-box select option{padding:5px 10px; border:0px; cursor:pointer; borde
 div.select-box:after{content:'\f0d7'; right:0px; top:0px; width:35px; height:100%; font-family:'FontAwesome'; position:absolute; pointer-events:none; display:flex; justify-content:center; align-items:center; font-size:1.6rem; line-height:1; -webkit-transition:all ease-in-out 0.3s; transition:all ease-in-out 0.3s;}
 
 /*ERROR MESSAGE==============================================================*/
-p.e{margin:1px 0; padding:0; font-size:1.1rem; line-height:1.2rem; color:#e64446; font-weight:normal;}
+p.e{margin:1px 0; padding:0; font-size:1.1rem; line-height:1.2rem; color:#0d9488; font-weight:normal;}
 .err input[type=text],
 .err input[type=password],
 .err textarea,
 .err .mx-list,
-.err .select-box{border:1px solid #e64446 !important;}
+.err .select-box{border:1px solid #0d9488 !important;}
 
 /*BTN CSS====================================================================*/
 .btn{display:inline-block; height:28px; min-width:80px; line-height:28px; padding:0px 8px; border:0px; cursor:pointer; text-transform:uppercase; transition:all ease-in-out 0.3s; vertical-align:top; text-align:center;}

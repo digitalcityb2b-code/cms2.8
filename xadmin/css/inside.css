@@ -6,7 +6,7 @@ a.hamburger span:nth-child(1){top:5px}
 a.hamburger span:nth-child(2){top:13px;}
 a.hamburger span:nth-child(3){top:21px;}
 /*----------*/
-a.logo{float:left; height:54px; width:124px; background-repeat:no-repeat; background-position:left center; /*background-size:100%;*/ background-size:contain;}
+a.logo{float:left; height:54px; width:198px; max-width:42vw; background-repeat:no-repeat; background-position:left center; background-size:contain;}
 /* a.logo{background-image:url(../../uploads/setting/lightlogo.png);} */
 /*----------*/
 div.header label,
@@ -14,7 +14,7 @@ div.header label,
 .fa-th{font-size:2.0rem; margin-left:10px;}
 
 /*CORE NAVIGATION======================================*/
-div.core-nav{float:left; max-width:200px; width:100%; position:fixed; padding:0px; right:-200px; top:60px; transition:all ease-in-out 0.3s; z-index:7;}
+div.core-nav{float:left; max-width:200px; width:100%; position:fixed; padding:0px; right:-200px; top:60px; transition:all ease-in-out 0.3s; z-index:10050;}
 div.core-nav.active{right:-1px;}
 div.core-nav ul{float:left; width:100%;}
 div.core-nav ul li{float:left; width:100%; margin-bottom:0px; border-width:1px; border-style:solid;}

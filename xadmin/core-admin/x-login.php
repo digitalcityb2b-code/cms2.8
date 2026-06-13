@@ -7,12 +7,14 @@
         <?php echo $MXSETTINGS["PAGETITLE"] . '>' . $TPL->tplTitle; ?>
     </title>
     <link href="<?php echo UPLOADURL; ?>/setting/<?php echo $MXSETTINGS['FAVICON']; ?>" rel="SHORTCUT ICON" type="images/icon" />
-    <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:100,300,400,500,700,900&display=swap" rel="stylesheet" type="text/css">
     <link rel="stylesheet" type="text/css" href="<?php echo mxGetUrl(ADMINURL . '/css/font-awesome.css'); ?>" />
     <link rel="stylesheet" type="text/css" href="<?php echo mxGetUrl(ADMINURL . '/css/style.css'); ?>" />
     <link rel="stylesheet" type="text/css" href="<?php echo mxGetUrl(ADMINURL . '/css/theme.css'); ?>" />
     <link id="theme-css" rel="stylesheet" type="text/css" href="<?php echo mxGetUrl(ADMINURL . '/css/color.css.php?color='.$MXSETTINGS["COLOR".strtoupper($MXSETTINGS["THEME"])]); ?>" />
     <link rel="stylesheet" type="text/css" href="<?php echo mxGetUrl(ADMINURL . '/css/login.css'); ?>" />
+    <link rel="stylesheet" type="text/css" href="<?php echo mxGetUrl(ADMINURL . '/inc/site.css'); ?>" />
+    <style type="text/css">body { font-family: 'Inter', 'Roboto', sans-serif; }</style>
     <script language="javascript" type="text/javascript" src="<?php echo mxGetUrl(COREURL . '/config.js.php', getJsVars()); ?>"></script>
     <script language="javascript" type="text/javascript" src="<?php echo mxGetUrl(SITEURL . '/' . LIBDIR . '/js/jquery-3.3.1.min.js'); ?>"></script>
     <script language="javascript" type="text/javascript" src="<?php echo mxGetUrl(COREURL . '/js/dialog.inc.js'); ?>"></script>
@@ -23,7 +25,7 @@
     <script language="javascript" type="text/javascript" src="<?php echo mxGetUrl(ADMINURL . '/core-admin/js/login.inc.js'); ?>"></script>
 </head>
 
-<body class="<?php echo $MXSETTINGS["THEME"]; ?> <?php echo $MXSETTINGS["FONT"]; ?>">
+<body class="<?php echo $MXSETTINGS["THEME"]; ?> <?php echo $MXSETTINGS["FONT"]; ?> login-page">
     <span class="mxcon <?php echo strtolower($MXDBPRE); ?>" style="position: absolute; right:5px; top:0px;"></span>
     <?php
     if (!isset($_REQUEST["redirect"]))

@@ -21,7 +21,7 @@ For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license
     /* font-size: 12px; */
     /* cursor: move; */
     /* position: relative; */
-    /* color: #e64446; */
+    /* color: #0d9488; */
     /* border-bottom: 1px solid #333333; */
     /* padding: 12px 19px 12px 12px; */
     /* background: #222222; */
@@ -377,7 +377,7 @@ a.cke_dialog_ui_button {
 	text-transform:uppercase;
 }
 
-a.cke_dialog_ui_button:hover{background:#e64446 !important;}
+a.cke_dialog_ui_button:hover{background:#0d9488 !important;}
 
 .cke_hc a.cke_dialog_ui_button {
     border-width: 3px
@@ -722,7 +722,7 @@ a.cke_smile:active,
 a.cke_specialchar:hover,
 a.cke_specialchar:focus,
 a.cke_specialchar:active {
-    background: #e64446;
+    background: #0d9488;
     outline: 0
 }
 

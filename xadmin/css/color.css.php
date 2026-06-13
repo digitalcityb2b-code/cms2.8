@@ -1,5 +1,5 @@
 <?php
-$color = "#e64446";
+$color = "#0d9488";
 if(isset($_GET["color"]) && $_GET["color"] !== ""){
     $color = "#".trim($_GET["color"]);
 }

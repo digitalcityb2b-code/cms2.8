@@ -1,0 +1,693 @@
+/**
+ * Veridian Systems — admin portal glass theme
+ * Brand: teal #0d9488, blue #2563eb, text #333c4e
+ * Loads after theme.css + color.css.php
+ */
+
+/* ---------- Brand tokens ---------- */
+body.light,
+body.moderate {
+    --vx-brand: #0d9488;
+    --vx-brand-dark: #0f766e;
+    --vx-brand-light: #2dd4bf;
+    --vx-blue: #2563eb;
+    --vx-text: #333c4e;
+    --vx-muted: #64748b;
+    --vx-glass: rgba(255, 255, 255, 0.58);
+    --vx-glass-strong: rgba(255, 255, 255, 0.78);
+    --vx-glass-border: rgba(255, 255, 255, 0.72);
+    --vx-glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+    --vx-blur: 18px;
+    --vx-radius: 14px;
+    --vx-radius-sm: 10px;
+    --vx-grad: linear-gradient(135deg, #2dd4bf 0%, #0d9488 52%, #2563eb 100%);
+}
+
+body.dark {
+    --vx-brand: #2dd4bf;
+    --vx-brand-dark: #0d9488;
+    --vx-brand-light: #5eead4;
+    --vx-blue: #60a5fa;
+    --vx-text: #e2e8f0;
+    --vx-muted: #94a3b8;
+    --vx-glass: rgba(15, 23, 42, 0.55);
+    --vx-glass-strong: rgba(30, 41, 59, 0.72);
+    --vx-glass-border: rgba(255, 255, 255, 0.1);
+    --vx-glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    --vx-blur: 20px;
+    --vx-radius: 14px;
+    --vx-radius-sm: 10px;
+    --vx-grad: linear-gradient(135deg, #0f766e 0%, #0d9488 45%, #1d4ed8 100%);
+}
+
+/* ---------- Ambient background (replaces flat / photo bg) ---------- */
+body.light,
+body.moderate,
+body.dark {
+    background-image: none !important;
+    background-color: #e8f0f6 !important;
+    position: relative;
+}
+
+body.dark {
+    background-color: #0f172a !important;
+}
+
+body.light::before,
+body.moderate::before,
+body.dark::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 900px 520px at 0% -5%, rgba(45, 212, 191, 0.42), transparent 58%),
+        radial-gradient(ellipse 780px 480px at 100% 8%, rgba(37, 99, 235, 0.22), transparent 55%),
+        radial-gradient(ellipse 640px 400px at 55% 105%, rgba(13, 148, 136, 0.18), transparent 50%);
+}
+
+body.dark::before {
+    background:
+        radial-gradient(ellipse 900px 520px at 0% -5%, rgba(13, 148, 136, 0.28), transparent 58%),
+        radial-gradient(ellipse 780px 480px at 100% 8%, rgba(37, 99, 235, 0.18), transparent 55%),
+        radial-gradient(ellipse 640px 400px at 50% 100%, rgba(15, 118, 110, 0.15), transparent 50%);
+}
+
+body.light .wrapper,
+body.moderate .wrapper,
+body.dark .wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+/* Header + core-nav menu must stack above main content (wrapper follows header in DOM) */
+body.light .header,
+body.moderate .header,
+body.dark .header {
+    position: relative;
+    z-index: 500;
+}
+
+/* ---------- Glass panel mixin (applied to shells) ---------- */
+body.light div.header,
+body.moderate div.header,
+body.dark div.header {
+    overflow: visible !important;
+    background: var(--vx-glass-strong) !important;
+    -webkit-backdrop-filter: blur(var(--vx-blur));
+    backdrop-filter: blur(var(--vx-blur));
+    border-bottom: 1px solid var(--vx-glass-border) !important;
+    box-shadow: var(--vx-glass-shadow);
+}
+
+body.light div.wrap-left,
+body.moderate div.wrap-left,
+body.dark div.wrap-left {
+    background: var(--vx-glass) !important;
+    -webkit-backdrop-filter: blur(var(--vx-blur));
+    backdrop-filter: blur(var(--vx-blur));
+    border: 1px solid var(--vx-glass-border) !important;
+    border-radius: 0 var(--vx-radius) var(--vx-radius) 0;
+    box-shadow: var(--vx-glass-shadow);
+    margin-left: 4px;
+}
+
+body.light div.page-nav,
+body.light div.search-data,
+body.moderate div.page-nav,
+body.moderate div.search-data,
+body.dark div.page-nav,
+body.dark div.search-data {
+    background: var(--vx-glass) !important;
+    -webkit-backdrop-filter: blur(var(--vx-blur));
+    backdrop-filter: blur(var(--vx-blur));
+    border: 1px solid var(--vx-glass-border) !important;
+    border-radius: var(--vx-radius-sm);
+    box-shadow: var(--vx-glass-shadow);
+}
+
+body.light div.wrap-data,
+body.light .wrap-data.bg,
+body.light form.wrap-data .bg,
+body.moderate div.wrap-data,
+body.moderate .wrap-data.bg,
+body.moderate form.wrap-data .bg,
+body.dark div.wrap-data,
+body.dark .wrap-data.bg,
+body.dark form.wrap-data .bg {
+    background: var(--vx-glass) !important;
+    -webkit-backdrop-filter: blur(var(--vx-blur));
+    backdrop-filter: blur(var(--vx-blur));
+    border: 1px solid var(--vx-glass-border) !important;
+    border-radius: var(--vx-radius) !important;
+    box-shadow: var(--vx-glass-shadow);
+}
+
+body.light div.wrap-form,
+body.moderate div.wrap-form,
+body.dark div.wrap-form {
+    background: var(--vx-glass) !important;
+    -webkit-backdrop-filter: blur(var(--vx-blur));
+    backdrop-filter: blur(var(--vx-blur));
+    border: 1px solid var(--vx-glass-border) !important;
+    border-radius: var(--vx-radius);
+    box-shadow: var(--vx-glass-shadow);
+}
+
+body.light div.core-nav,
+body.moderate div.core-nav,
+body.dark div.core-nav {
+    z-index: 10050 !important;
+    background: var(--vx-glass-strong) !important;
+    -webkit-backdrop-filter: blur(var(--vx-blur));
+    backdrop-filter: blur(var(--vx-blur));
+    border: 1px solid var(--vx-glass-border) !important;
+    border-radius: var(--vx-radius-sm);
+    box-shadow: var(--vx-glass-shadow);
+}
+
+body.light div.core-nav.active,
+body.moderate div.core-nav.active,
+body.dark div.core-nav.active {
+    z-index: 10050 !important;
+}
+
+body.light div.mxdialog,
+body.moderate div.mxdialog,
+body.dark div.mxdialog {
+    background: rgba(15, 23, 42, 0.35) !important;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+body.light div.mxdialog div.body,
+body.moderate div.mxdialog div.body,
+body.dark div.mxdialog div.body {
+    background: var(--vx-glass-strong) !important;
+    -webkit-backdrop-filter: blur(var(--vx-blur));
+    backdrop-filter: blur(var(--vx-blur));
+    border: 1px solid var(--vx-glass-border) !important;
+    border-radius: var(--vx-radius) !important;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18);
+    overflow: hidden;
+}
+
+body.light div.mxdialog h2,
+body.moderate div.mxdialog h2,
+body.dark div.mxdialog h2 {
+    background: var(--vx-grad) !important;
+    color: #fff !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+body.light div#mxloader,
+body.moderate div#mxloader,
+body.dark div#mxloader {
+    background: rgba(15, 23, 42, 0.4) !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+body.light div#mxmsg,
+body.moderate div#mxmsg,
+body.dark div#mxmsg {
+    background: var(--vx-glass-strong) !important;
+    -webkit-backdrop-filter: blur(var(--vx-blur));
+    backdrop-filter: blur(var(--vx-blur));
+    border: 1px solid var(--vx-glass-border);
+    border-radius: var(--vx-radius-sm);
+    box-shadow: var(--vx-glass-shadow);
+    color: var(--vx-brand-dark) !important;
+}
+
+/* ---------- Header & welcome ---------- */
+body.light div.header label,
+body.light .header a.fa-th,
+body.moderate div.header label,
+body.moderate .header a.fa-th {
+    color: var(--vx-text) !important;
+}
+
+body.light a.hamburger span,
+body.moderate a.hamburger span {
+    background-color: var(--vx-text) !important;
+}
+
+body.dark div.header label,
+body.dark .header a.fa-th {
+    color: var(--vx-text) !important;
+}
+
+/* ---------- Sidebar navigation ---------- */
+body.light ul.main-nav li a,
+body.moderate ul.main-nav li a {
+    color: var(--vx-text) !important;
+}
+
+body.light ul.main-nav li,
+body.moderate ul.main-nav li,
+body.dark ul.main-nav li {
+    border-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+body.light ul.main-nav > li.active > a,
+body.light ul.main-nav li:hover > a,
+body.moderate ul.main-nav > li.active > a,
+body.moderate ul.main-nav li:hover > a,
+body.dark ul.main-nav > li.active > a,
+body.dark ul.main-nav li:hover > a {
+    background: rgba(13, 148, 136, 0.12) !important;
+    color: var(--vx-brand-dark) !important;
+}
+
+body.dark ul.main-nav > li.active > a,
+body.dark ul.main-nav li:hover > a {
+    color: var(--vx-brand-light) !important;
+    background: rgba(45, 212, 191, 0.1) !important;
+}
+
+body.light ul.main-nav > li.active,
+body.moderate ul.main-nav > li.active {
+    box-shadow: inset 3px 0 0 var(--vx-brand);
+}
+
+body.light ul.main-nav li ul li a,
+body.dark ul.main-nav li a {
+    color: var(--vx-muted) !important;
+}
+
+body.light ul.main-nav li:hover ul li a:hover,
+body.light ul.main-nav li.active ul li a,
+body.moderate ul.main-nav li:hover ul li a:hover,
+body.moderate ul.main-nav li.active ul li a {
+    color: var(--vx-brand-dark) !important;
+}
+
+/* ---------- Buttons (brand teal, glass secondary) ---------- */
+body.light .btn,
+body.light .button,
+body.light a.del,
+body.light a.add,
+body.light div.mxpaging a,
+body.light div.mxpaging a.no-prev:hover,
+body.light div.mxpaging a.no-next:hover,
+body.light div.mx-file-upload div.drop,
+body.moderate .btn,
+body.moderate .button,
+body.moderate a.del,
+body.moderate a.add,
+body.moderate div.mxpaging a,
+body.moderate div.mx-file-upload div.drop {
+    background: var(--vx-brand) !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px rgba(13, 148, 136, 0.35);
+}
+
+body.light .btn:hover,
+body.light .button:hover,
+body.moderate .btn:hover,
+body.moderate .button:hover {
+    background: var(--vx-brand-dark) !important;
+}
+
+body.light .btn.l,
+body.moderate .btn.l {
+    background: #94a3b8 !important;
+    box-shadow: none;
+}
+
+body.light .btn.ico,
+body.light .btn.ico:hover,
+body.moderate .btn.ico,
+body.moderate .btn.ico:hover {
+    background: transparent !important;
+    box-shadow: none;
+    color: var(--vx-brand-dark) !important;
+}
+
+body.dark .btn,
+body.dark .button,
+body.dark a.del,
+body.dark a.add,
+body.dark div.mxpaging a,
+body.dark div.mx-file-upload div.drop {
+    background: var(--vx-brand-dark) !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+}
+
+body.dark .btn:hover,
+body.dark .button:hover {
+    background: var(--vx-brand) !important;
+}
+
+/* ---------- Tables (glass rows, teal headers) ---------- */
+body.light .tbl-list th,
+body.light ul.menu-title li,
+body.moderate .tbl-list th,
+body.moderate ul.menu-title li {
+    background: rgba(13, 148, 136, 0.85) !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #fff !important;
+}
+
+body.light .tbl-list th:nth-child(2n+2),
+body.light ul.menu-title li:nth-child(2n+2),
+body.moderate .tbl-list th:nth-child(2n+2),
+body.moderate ul.menu-title li:nth-child(2n+2) {
+    background: rgba(15, 118, 110, 0.9) !important;
+    color: #fff !important;
+}
+
+body.light .tbl-list thead th,
+body.light .tbl-list thead th a,
+body.moderate .tbl-list thead th,
+body.moderate .tbl-list thead th a {
+    color: #fff !important;
+}
+
+body.light .tbl-list td,
+body.moderate .tbl-list td {
+    background: rgba(255, 255, 255, 0.35) !important;
+    color: var(--vx-text);
+}
+
+body.light .tbl-list td:nth-child(2n+2),
+body.moderate .tbl-list td:nth-child(2n+2) {
+    background: rgba(255, 255, 255, 0.52) !important;
+}
+
+body.light .tbl-list tr:hover td,
+body.moderate .tbl-list tr:hover td {
+    background: rgba(204, 251, 241, 0.55) !important;
+}
+
+body.light .tbl-list tr:hover td:nth-child(2n+2),
+body.moderate .tbl-list tr:hover td:nth-child(2n+2) {
+    background: rgba(153, 246, 228, 0.45) !important;
+}
+
+body.dark .tbl-list th,
+body.dark ul.menu-title li {
+    background: rgba(13, 148, 136, 0.65) !important;
+    color: #fff !important;
+}
+
+body.dark .tbl-list td {
+    background: rgba(255, 255, 255, 0.06) !important;
+}
+
+body.dark .tbl-list tr:hover td {
+    background: rgba(45, 212, 191, 0.12) !important;
+}
+
+/* ---------- Form fields (frosted inputs) ---------- */
+body.light input[type=text],
+body.light input[type=password],
+body.light input[type=number],
+body.light textarea,
+body.light div.select-box,
+body.moderate input[type=text],
+body.moderate input[type=password],
+body.moderate input[type=number],
+body.moderate textarea,
+body.moderate div.select-box {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border-color: rgba(148, 163, 184, 0.45) !important;
+    border-radius: 8px !important;
+    color: var(--vx-text);
+}
+
+body.light input[type=text]:focus,
+body.light input[type=password]:focus,
+body.light textarea:focus,
+body.moderate input[type=text]:focus,
+body.moderate textarea:focus {
+    border-color: var(--vx-brand) !important;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+body.light .form-head,
+body.moderate .form-head,
+body.dark .form-head {
+    background: rgba(13, 148, 136, 0.08) !important;
+    border: 1px solid rgba(13, 148, 136, 0.15);
+    border-radius: var(--vx-radius-sm);
+}
+
+body.light h1.pg-ttl,
+body.moderate h1.pg-ttl {
+    color: var(--vx-text) !important;
+    font-weight: 600;
+}
+
+/* ---------- Core nav (settings drawer) ---------- */
+body.light div.core-nav ul li,
+body.moderate div.core-nav ul li,
+body.dark div.core-nav ul li {
+    background: transparent !important;
+    border-color: rgba(148, 163, 184, 0.2) !important;
+}
+
+body.light div.core-nav ul li a,
+body.moderate div.core-nav ul li a {
+    color: var(--vx-text) !important;
+}
+
+body.light div.core-nav li.theme a.active,
+body.light div.core-nav li.font a.active,
+body.moderate div.core-nav li.theme a.active,
+body.moderate div.core-nav li.font a.active {
+    background: var(--vx-brand) !important;
+}
+
+/* ---------- Paging & search ---------- */
+body.light div.mxpaging input.show-rec,
+body.moderate div.mxpaging input.show-rec {
+    background: rgba(255, 255, 255, 0.8) !important;
+    border-radius: 6px !important;
+}
+
+body.light div.search-data input[type=text],
+body.light div.search-data div.select-box,
+body.moderate div.search-data input[type=text],
+body.moderate div.search-data div.select-box {
+    background: rgba(255, 255, 255, 0.7) !important;
+    border-radius: 8px !important;
+}
+
+/* ---------- Checkbox / radio accent ---------- */
+body.light i.chk input:checked ~ em,
+body.light i.rdo input:checked ~ em,
+body.moderate i.chk input:checked ~ em,
+body.moderate i.rdo input:checked ~ em {
+    background-color: var(--vx-brand) !important;
+    border-color: var(--vx-brand) !important;
+}
+
+/* ---------- Spinner ---------- */
+body.light .spinner div,
+body.moderate .spinner div,
+body.dark .spinner div {
+    background-color: var(--vx-glass-strong) !important;
+    -webkit-backdrop-filter: blur(var(--vx-blur));
+    backdrop-filter: blur(var(--vx-blur));
+    box-shadow: var(--vx-glass-shadow), inset 0 0 0 1px var(--vx-glass-border) !important;
+    border-radius: var(--vx-radius);
+}
+
+/* ---------- Dashboard (keep custom panels visible on glass) ---------- */
+body.light .wrap-data.dash-wrap,
+body.moderate .wrap-data.dash-wrap,
+body.dark .wrap-data.dash-wrap {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+/* ---------- Dashboard widgets (glass cards) ---------- */
+body.light .dash-board .dash-panel,
+body.light .dash-board .dash-kpi,
+body.moderate .dash-board .dash-panel,
+body.moderate .dash-board .dash-kpi,
+body.dark .dash-board .dash-panel,
+body.dark .dash-board .dash-kpi {
+    background: var(--vx-glass-strong) !important;
+    -webkit-backdrop-filter: blur(var(--vx-blur));
+    backdrop-filter: blur(var(--vx-blur));
+    border: 1px solid var(--vx-glass-border) !important;
+    box-shadow: var(--vx-glass-shadow);
+}
+
+body.light .dash-board .dash-hero,
+body.moderate .dash-board .dash-hero,
+body.dark .dash-board .dash-hero {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 16px 40px rgba(13, 148, 136, 0.35);
+}
+
+body.dark .dash-board .dash-kpi-value,
+body.dark .dash-board .dash-panel-head h2,
+body.dark .dash-board .dash-jobs-title,
+body.dark .dash-board .dash-table .dash-name {
+    color: var(--vx-text) !important;
+}
+
+/* ---------- Dark theme extras ---------- */
+body.dark input[type=text],
+body.dark input[type=password],
+body.dark input[type=number],
+body.dark textarea,
+body.dark div.select-box {
+    background: rgba(15, 23, 42, 0.5) !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+    border-radius: 8px !important;
+    color: var(--vx-text);
+}
+
+body.dark ul.main-nav li a {
+    color: var(--vx-muted) !important;
+}
+
+body.dark h1.pg-ttl {
+    color: var(--vx-text) !important;
+}
+
+body.dark div.core-nav ul li a {
+    color: var(--vx-text) !important;
+}
+
+/* ---------- Job application modals (align with portal glass) ---------- */
+#jaFollowupModal.ja-ja-modal,
+#jaApplicationDetailModal.ja-ja-modal {
+    background: rgba(15, 23, 42, 0.4) !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+#jaFollowupModal .ja-ja-shell,
+#jaApplicationDetailModal .ja-ja-shell {
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22) !important;
+}
+
+/* ========================================================================
+   LOGIN PAGE — glass card on brand gradient
+   ======================================================================== */
+body.light.login-page,
+body.moderate.login-page,
+body.dark.login-page {
+    overflow: auto;
+}
+
+body.light .login-container,
+body.moderate .login-container,
+body.dark .login-container {
+    background: transparent !important;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+body.light .login-box,
+body.moderate .login-box,
+body.dark .login-box {
+    width: 100%;
+    max-width: 720px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--vx-glass-border);
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.14);
+    -webkit-backdrop-filter: blur(var(--vx-blur));
+    backdrop-filter: blur(var(--vx-blur));
+}
+
+body.light .login-box .welcome,
+body.moderate .login-box .welcome {
+    width: 42%;
+    background: var(--vx-glass-strong) !important;
+    -webkit-backdrop-filter: blur(var(--vx-blur));
+    backdrop-filter: blur(var(--vx-blur));
+}
+
+body.light .login-box .login-wrap,
+body.moderate .login-box .login-wrap {
+    width: 58%;
+    background: var(--vx-glass) !important;
+    -webkit-backdrop-filter: blur(var(--vx-blur));
+    backdrop-filter: blur(var(--vx-blur));
+}
+
+body.dark .login-box .welcome {
+    background: var(--vx-glass) !important;
+}
+
+body.dark .login-box .login-wrap {
+    background: var(--vx-glass-strong) !important;
+}
+
+body.light .login-box .welcome img,
+body.moderate .login-box .welcome img,
+body.dark .login-box .welcome img {
+    max-height: 72px;
+    width: auto;
+    object-fit: contain;
+}
+
+body.light .login-box .btn,
+body.moderate .login-box .btn,
+body.dark .login-box .btn {
+    width: 100%;
+    height: 40px;
+    line-height: 40px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    border-radius: 10px !important;
+    background: var(--vx-grad) !important;
+    box-shadow: 0 8px 20px rgba(13, 148, 136, 0.35);
+}
+
+body.light .login-box input[type=text],
+body.light .login-box input[type=password],
+body.moderate .login-box input[type=text],
+body.moderate .login-box input[type=password],
+body.dark .login-box input[type=text],
+body.dark .login-box input[type=password] {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(148, 163, 184, 0.4) !important;
+    padding: 12px 14px !important;
+    height: auto;
+}
+
+@media screen and (max-width: 767px) {
+    body.light .login-box .welcome,
+    body.light .login-box .login-wrap,
+    body.moderate .login-box .welcome,
+    body.moderate .login-box .login-wrap,
+    body.dark .login-box .welcome,
+    body.dark .login-box .login-wrap {
+        width: 100%;
+    }
+}
+
+/* Fallback when backdrop-filter unsupported */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    body.light div.header,
+    body.light div.wrap-left,
+    body.light div.wrap-data,
+    body.moderate div.header,
+    body.moderate div.wrap-left,
+    body.moderate div.wrap-data {
+        background: rgba(255, 255, 255, 0.94) !important;
+    }
+    body.dark div.header,
+    body.dark div.wrap-left,
+    body.dark div.wrap-data {
+        background: rgba(30, 41, 59, 0.94) !important;
+    }
+}

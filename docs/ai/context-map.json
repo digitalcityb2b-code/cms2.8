@@ -1,0 +1,442 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "name": "cms2.8",
+  "version": "2.8",
+  "brand": {
+    "company": "Veridian Systems",
+    "productName": "CMS 2.8",
+    "colors": {
+      "teal": "#0d9488",
+      "tealDark": "#0f766e",
+      "tealLight": "#2dd4bf",
+      "blue": "#2563eb",
+      "text": "#333c4e"
+    },
+    "adminThemeFile": "xadmin/inc/site.css",
+    "accentColorSettingKeys": ["COLORLIGHT", "COLORMODERATE", "COLORDARK"],
+    "accentColorDefault": "0d9488",
+    "logosPath": "uploads/setting",
+    "logoFiles": ["lightlogo.png", "darklogo.png", "moderatelogo.png", "logo-m.png", "favicon.png"]
+  },
+  "description": "Machine-readable project facts for AI agents — CMS 2.8 with Veridian careers and HR admin.",
+  "updated": "2026-05-30",
+  "stack": {
+    "language": "php",
+    "phpVersion": "7.4",
+    "framework": "custom",
+    "database": "mysql",
+    "webServer": "apache",
+    "requiredApacheModules": ["mod_rewrite", "mod_setenvif", "mod_headers"],
+    "clientStack": ["jquery-3.3.1", "ckeditor", "vanilla-js"],
+    "vendoredLibs": ["firebase/php-jwt", "phpmailer", "recaptcha", "mobile-detect", "ckeditor"]
+  },
+  "environment": {
+    "projectRoot": "/Applications/MAMP/htdocs/cms2.8",
+    "localUrl": "http://localhost:8888/cms2.8/",
+    "adminUrl": "http://localhost:8888/cms2.8/xadmin/",
+    "careersHomeUrl": "http://localhost:8888/cms2.8/",
+    "siteSubDir": "xsite",
+    "adminSubDir": "xadmin",
+    "uploadDir": "uploads",
+    "coreDir": "core",
+    "libDir": "lib",
+    "envSwitchConstant": "MXCON",
+    "envValues": ["DEV", "MX", "LIVE"],
+    "phpBinaryMamp": [
+      "/Applications/MAMP/bin/php/php/bin/php",
+      "/Applications/MAMP/bin/php/php7.4.33/bin/php"
+    ],
+    "apacheConfig": "/Applications/MAMP/conf/apache/httpd.conf"
+  },
+  "database": {
+    "host": "localhost",
+    "port": 8889,
+    "name": "dev_cms_2_8",
+    "user": "root",
+    "password": "root",
+    "tablePrefix": "mx_",
+    "wrapperClass": "mxDb",
+    "wrapperFile": "core/db.inc.php",
+    "queryPattern": "set $DB->vals + $DB->types + $DB->sql, then call dbRow / dbRows / dbQuery / dbInsert"
+  },
+  "entryPoints": {
+    "frontController": "xsite/index.php",
+    "adminController": "xadmin/index.php",
+    "rootHtaccess": ".htaccess",
+    "siteHtaccess": "xsite/.htaccess",
+    "adminHtaccess": "xadmin/.htaccess",
+    "uploadsHtaccess": "uploads/.htaccess",
+    "bootstrap": "core/core.inc.php",
+    "config": "config.inc.php"
+  },
+  "routing": {
+    "rootRewriteTarget": "xsite/",
+    "rewriteBase": "/cms2.8/",
+    "excludedFromFrontRewrite": ["core/", "lib/", "xadmin/", "uploads/", "xsite/", "test/", "config.js.php", "robots.txt"],
+    "frontRouterClass": "manageTemplate",
+    "frontRouterFile": "xsite/core-site/tpl.class.inc.php",
+    "adminRouterFile": "xadmin/core-admin/tpl.class.inc.php",
+    "uriPattern": "[langPrefix?]/[modDir]/[seoUri]/[detail?]",
+    "multilingualFlag": "MXSETTINGS.MULTILINGUAL",
+    "adminUriPattern": "[modName]-[pageType]/",
+    "adminPageTypes": ["list", "add", "edit", "view", "trash"]
+  },
+  "auth": {
+    "sessionKey": "$_SESSION[\"MX\"]",
+    "builtInSuperAdmin": {
+      "user": "xadmin",
+      "passwordPlain": "123456",
+      "passwordMd5": "e10adc3949ba59abbe56e057f20f883e",
+      "definedIn": "xadmin/core-admin/settings.inc.php"
+    },
+    "dbAdminTable": "mx_x_admin_user",
+    "dbRoleTable": "mx_x_admin_role",
+    "loginEndpoint": "xadmin/core-admin/ajax.inc.php",
+    "loginAction": "xLogin",
+    "loginPage": "xadmin/core-admin/x-login.php",
+    "jwt": {
+      "library": "firebase/php-jwt",
+      "algorithm": "HS256",
+      "secretSettingKey": "TOKENSECRET",
+      "lifetimeSettingKey": "TOKENAGE",
+      "idClaimSettingKey": "TOKENID",
+      "generateEndpoint": "core/jwt.inc.php",
+      "generateAction": "mxGenerateJwtToken",
+      "validateAction": "mxValidateJwtToken",
+      "clientStorageKey": "localStorage[SITEURL]",
+      "headerFormat": "Authorization: Bearer <token>"
+    },
+    "authHeaderPassthrough": {
+      "required": true,
+      "reason": "Apache FastCGI strips Authorization header",
+      "htaccessSnippet": "SetEnvIf Authorization \"(.+)\" HTTP_AUTHORIZATION=$1 ; RewriteCond %{HTTP:Authorization} ^(.+)$ ; RewriteRule .* - [E=HTTP_AUTHORIZATION:%1]",
+      "phpReader": "core/jwt.inc.php::mxGetAuthorizationHeader",
+      "checksOrder": ["HTTP_AUTHORIZATION", "REDIRECT_HTTP_AUTHORIZATION", "Authorization", "apache_request_headers"]
+    },
+    "publicCareersForm": {
+      "incFile": "xsite/mod/home/x-home.inc.php",
+      "mxCheckRequest": "mxCheckRequest(false, true)",
+      "note": "No admin session or JWT required for APPLY_JOB"
+    }
+  },
+  "core": {
+    "bootstrapChain": [
+      "config.inc.php",
+      "core/db.inc.php (new mxDb)",
+      "core/formating.inc.php",
+      "core/common.inc.php",
+      "core/file.inc.php",
+      "getSetting() -> $MXSETTINGS"
+    ],
+    "files": {
+      "core/core.inc.php": "App bootstrap",
+      "core/db.inc.php": "mxDb prepared-statement wrapper",
+      "core/common.inc.php": "mxCheckRequest, getSetting, getLanguages, AJAX guards",
+      "core/jwt.inc.php": "JWT issue/validate + auth header reader",
+      "core/form.inc.php": "mxForm builder",
+      "core/validate.inc.php": "mxValidate",
+      "core/formating.inc.php": "URL/SEO helpers, mxGetUrl",
+      "core/file.inc.php": "DB-bound file fields",
+      "core/image.inc.php": "On-the-fly image resize endpoint",
+      "core/paging.class.inc.php": "Pagination",
+      "core/export.inc.php": "CSV export endpoint",
+      "core/robots.inc.php": "Dynamic robots.txt",
+      "core/config.js.php": "Emits JS globals (SITEURL, ADMINURL, COREDIR, ...)"
+    },
+    "globals": {
+      "$DB": "mxDb instance",
+      "$MXSETTINGS": "key/value settings from mx_x_setting",
+      "$MXRES": "AJAX response array (err, msg, data, validtoken, html, ...)",
+      "$MXLANGS": "active languages",
+      "$MXADMIN": "built-in super admin creds",
+      "$MXADMINMENU": "static core-admin menu seed (IDs 100001+)",
+      "$MXMOD": "current module table/PK from setModVars",
+      "$MXJOBS_GROUPS": "careers page grouped postings (home module)"
+    }
+  },
+  "modules": {
+    "admin": {
+      "path": "xadmin/mod",
+      "list": [
+        "dashboard",
+        "category",
+        "page",
+        "demo",
+        "demo-ac",
+        "jobtype",
+        "job-posting",
+        "job-application"
+      ],
+      "builtIn": {
+        "path": "xadmin/core-admin/mod",
+        "list": [
+          "admin-user",
+          "admin-role",
+          "admin-menu",
+          "setting",
+          "db-setting",
+          "template",
+          "menu",
+          "optimize",
+          "language"
+        ]
+      },
+      "fileNaming": {
+        "bootstrap": "x-<modName>.inc.php",
+        "list": "x-<modName>-list.php",
+        "addEdit": "x-<modName>-add-edit.php"
+      },
+      "ajaxFile": "xadmin/core-admin/ajax.inc.php",
+      "menuTable": "mx_x_admin_menu",
+      "defaultPageSetting": "DEFAULTPAGE",
+      "defaultPageTypical": "dashboard"
+    },
+    "site": {
+      "themes": {
+        "default": "xsite/mod",
+        "account": "xsite/mod-acc",
+        "ecommerce": "xsite/mod-ecom"
+      },
+      "list": {
+        "default": ["home", "page", "category", "register", "checkout"],
+        "account": ["home", "demo"],
+        "ecommerce": ["home", "category", "post"]
+      },
+      "fileNaming": {
+        "main": "x-<seoUri>.php",
+        "detail": "x-detail.php",
+        "bootstrap": "x-<seoUri>.inc.php"
+      },
+      "metaTable": "mx_x_template"
+    }
+  },
+  "careers": {
+    "publicModule": "home",
+    "files": {
+      "inc": "xsite/mod/home/x-home.inc.php",
+      "template": "xsite/mod/home/x-home.php",
+      "css": "xsite/mod/home/inc/home.css",
+      "js": "xsite/mod/home/inc/js/x-home.inc.js",
+      "logo": "xsite/mod/home/inc/veridian-logo.png"
+    },
+    "dataVariable": "MXJOBS_GROUPS",
+    "ajaxActions": {
+      "APPLY_JOB": "xsite/mod/home/x-home.inc.php",
+      "GET_CAPTCHA": "xsite/mod/home/x-home.inc.php"
+    },
+    "uploadSubdir": "job_application",
+    "resumeFormats": ["pdf", "doc", "docx"],
+    "captcha": {
+      "type": "math",
+      "sessionKey": "MX.jobAppCaptchas",
+      "ttlSeconds": 1800
+    }
+  },
+  "jobDomain": {
+    "tables": {
+      "jobtype": { "pk": "jobtypeID", "role": "platform/team" },
+      "job_posting": { "pk": "jobPostingID", "role": "listing" },
+      "job_posting_detail": { "pk": "jobPostingDetailID", "sectionTypes": ["snapshot", "skill", "benefit"] },
+      "job_application": { "pk": "applicationID", "hrStatusColumn": "applicationStatus", "trashColumn": "status" },
+      "job_application_followup": { "pk": "followupID" }
+    },
+    "hrApplicationStatuses": [
+      "pending",
+      "interview scheduled",
+      "shortlisted",
+      "selected",
+      "rejected",
+      "on_hold"
+    ],
+    "followupTypes": [
+      "no_response",
+      "callback_requested",
+      "interview_scheduled",
+      "general_note"
+    ],
+    "adminModule": {
+      "path": "xadmin/mod/job-application",
+      "ajaxActions": ["GET_DETAIL", "GET_FOLLOWUP", "SAVE_FOLLOWUP"],
+      "helpers": "job-application-followup.inc.php",
+      "listJs": "inc/js/x-job-application-list.js",
+      "modalClasses": ["ja-ja-modal", "ja-ja-shell", "ja-ja-topbar", "ja-is-open"],
+      "styleFiles": [
+        "job-application-brand-styles.php",
+        "job-application-detail-styles.php",
+        "job-application-followup-styles.php"
+      ]
+    },
+    "adminJobPosting": {
+      "path": "xadmin/mod/job-posting",
+      "tbl": "job_posting",
+      "pk": "jobPostingID"
+    },
+    "adminJobtype": {
+      "path": "xadmin/mod/jobtype",
+      "tbl": "jobtype",
+      "pk": "jobtypeID"
+    },
+    "dashboard": {
+      "path": "xadmin/mod/dashboard",
+      "inc": "x-dashboard.inc.php",
+      "view": "x-dashboard-list.php"
+    }
+  },
+  "adminUi": {
+    "glassTheme": "xadmin/inc/site.css",
+    "colorPhp": "xadmin/css/color.css.php",
+    "themes": ["light", "moderate", "dark"],
+    "fonts": ["Inter", "Roboto"],
+    "zIndex": {
+      "header": 500,
+      "coreNavMenu": 10050,
+      "mxdialog": 10011,
+      "jobModals": { "detail": 10011, "followup": 10012 }
+    },
+    "headerMenu": {
+      "toggle": "div.header a.fa-th",
+      "panel": "div.core-nav",
+      "activeClass": "active"
+    }
+  },
+  "uploads": {
+    "path": "uploads",
+    "subdirs": ["admin_user", "category", "images", "setting", "job_application"],
+    "resizeEndpoint": "core/image.inc.php",
+    "resizeRoute": "uploads/.htaccess -> core/image.inc.php?imginc=1"
+  },
+  "migrations": {
+    "directory": "test/migrations",
+    "files": [
+      {
+        "file": "job_application_followup.sql",
+        "purpose": "applicationStatus column + mx_job_application_followup table"
+      },
+      {
+        "file": "veridian_branding.sql",
+        "purpose": "PAGETITLE Veridian Systems + theme colors 0d9488"
+      }
+    ],
+    "schemaDump": "test/dev_cms_2_8.sql",
+    "note": "Prefer new migration SQL over editing the dump"
+  },
+  "responseShape": {
+    "ajax": {
+      "err": "0 = success, non-zero = error",
+      "msg": "user-facing message",
+      "data": "payload",
+      "html": "rendered partial (job-application modals)",
+      "validtoken": "0/1",
+      "rurl": "optional redirect",
+      "statusBadge": "job-application SAVE_FOLLOWUP list cell HTML",
+      "captcha": "APPLY_JOB refresh on CAPTCHA failure"
+    }
+  },
+  "conventions": {
+    "tablePrefix": "always use $DB->pre",
+    "noRawQueries": "use mxDb everywhere",
+    "ajaxAction": "POST with xAction=<name>",
+    "csrfStrategy": "JWT Bearer on admin AJAX + session",
+    "fileNamingPrefix": "x-",
+    "themeVariants": "mod/, mod-acc/, mod-ecom/ selected by $TPL->modDir",
+    "errorReporting": "masked in config.inc.php",
+    "doNotEdit": [
+      "lib/js/ckeditor/**",
+      "lib/jwt/vendor/**",
+      "lib/phpmailer/**",
+      "test/dev_cms_2_8.sql"
+    ]
+  },
+  "knownGotchas": [
+    {
+      "id": "mod-rewrite-disabled",
+      "summary": "MAMP ships with mod_rewrite commented out; pretty URLs return Apache 404.",
+      "fix": "Uncomment LoadModule rewrite_module in httpd.conf and restart Apache."
+    },
+    {
+      "id": "auth-header-stripped",
+      "summary": "FastCGI drops Authorization; JWT validation fails.",
+      "fix": "Root and xadmin .htaccess must re-inject HTTP_AUTHORIZATION."
+    },
+    {
+      "id": "rewrite-base",
+      "summary": "App in /cms2.8/ subdirectory.",
+      "fix": "RewriteBase /cms2.8/ in root .htaccess."
+    },
+    {
+      "id": "default-super-admin",
+      "summary": "Built-in super admin password is 123456.",
+      "fix": "Change $MXADMIN in settings.inc.php before non-local deploy."
+    },
+    {
+      "id": "job-application-status-columns",
+      "summary": "applicationStatus is HR pipeline; status is CMS active/trash flag.",
+      "fix": "Never use status= for shortlisted/rejected; use applicationStatus."
+    },
+    {
+      "id": "core-nav-z-index",
+      "summary": "Header grid menu (core-nav) can render behind content if z-index too low.",
+      "fix": "site.css sets header z-index 500 and core-nav 10050."
+    },
+    {
+      "id": "job-modal-open-class",
+      "summary": "Job modals use .ja-is-open not display:flex on load.",
+      "fix": "Only open via .ja-btn-view / .ja-btn-followup click handlers."
+    }
+  ],
+  "agentRecipes": {
+    "addAdminModule": [
+      "Create xadmin/mod/<name>/x-<name>.inc.php with setModVars and optional AJAX.",
+      "Create x-<name>-list.php and x-<name>-add-edit.php.",
+      "Insert mx_x_admin_menu row and mx_x_template row.",
+      "Add test/migrations/<name>.sql for new mx_<name> table."
+    ],
+    "addCareersFeature": [
+      "Extend x-home.inc.php data load and/or applyJob().",
+      "Update x-home.php markup and home.css.",
+      "Mirror admin list columns in job-application if storing new fields."
+    ],
+    "addHrFollowupField": [
+      "Update job-application-followup.inc.php and job-application-followup-panel.php.",
+      "Extend jaSaveFollowup() and migration if new DB column."
+    ],
+    "applySqlMigration": [
+      "Add SQL under test/migrations/.",
+      "Run via MAMP PHP mysqli against dev_cms_2_8.",
+      "Do not edit dev_cms_2_8.sql unless releasing a full snapshot."
+    ],
+    "rebrandAdmin": [
+      "Replace logos in uploads/setting/ and xadmin/images/.",
+      "Update COLOR* in mx_x_setting or veridian_branding.sql.",
+      "Tune xadmin/inc/site.css and xsite/mod/home/inc/home.css."
+    ],
+    "addAjaxAction": [
+      "Add case in module x-<name>.inc.php switch.",
+      "Use mxCheckRequest (admin) or mxCheckRequest(false, true) (public).",
+      "Return JSON via $MXRES; client uses $.mxajax."
+    ]
+  },
+  "fileIndex": {
+    "rootHtaccess": ".htaccess",
+    "config": "config.inc.php",
+    "schemaDump": "test/dev_cms_2_8.sql",
+    "migrationsDir": "test/migrations",
+    "frontIndex": "xsite/index.php",
+    "adminIndex": "xadmin/index.php",
+    "adminLogin": "xadmin/core-admin/x-login.php",
+    "adminAjax": "xadmin/core-admin/ajax.inc.php",
+    "adminSettings": "xadmin/core-admin/settings.inc.php",
+    "adminCommon": "xadmin/core-admin/common.inc.php",
+    "adminGlassCss": "xadmin/inc/site.css",
+    "adminColorCss": "xadmin/css/color.css.php",
+    "siteRouter": "xsite/core-site/tpl.class.inc.php",
+    "adminRouter": "xadmin/core-admin/tpl.class.inc.php",
+    "careersInc": "xsite/mod/home/x-home.inc.php",
+    "careersTpl": "xsite/mod/home/x-home.php",
+    "jobApplicationInc": "xadmin/mod/job-application/x-job-application.inc.php",
+    "jobApplicationListJs": "xadmin/mod/job-application/inc/js/x-job-application-list.js",
+    "dashboardList": "xadmin/mod/dashboard/x-dashboard-list.php",
+    "jsCommon": "core/js/common.inc.js",
+    "jsForm": "core/js/form.inc.js"
+  }
+}

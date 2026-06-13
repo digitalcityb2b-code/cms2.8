@@ -7,7 +7,7 @@
     div.show-color {
         height: 25px;
         width: calc(100% - 15px);
-        background-color: #e64446;
+        background-color: #0d9488;
         position: absolute;
         right: 13px;
         bottom: -32px;
@@ -40,11 +40,11 @@ $arrGeneral = array(
 
 $arrTheme = array(
     array("type" => "file", "name" => "LOGOLIGHT", "value" => array($D["LOGOLIGHT"], $D["LOGOLIGHT"]), "title" => "Logo Light", "validate" => "required", "params" => array("EXT" => "png"), "info" => '<span class="info">PNG 460px X 200px</span>', "attrp" => ' class="c2"'),
-    array("type" => "text", "name" => "COLORLIGHT", "value" => $D["COLORLIGHT"], "title" => "Color Light", "validate" => "required", "info" => '<span class="info">E.g. (e64446)</span> <div class="show-color"></div>', "attrp" => ' class="c2"', "class" => "txt-color"),
+    array("type" => "text", "name" => "COLORLIGHT", "value" => $D["COLORLIGHT"], "title" => "Color Light", "validate" => "required", "info" => '<span class="info">E.g. (0d9488)</span> <div class="show-color"></div>', "attrp" => ' class="c2"', "class" => "txt-color"),
     array("type" => "file", "name" => "LOGOMODERATE", "value" => array($D["LOGOMODERATE"], $D["LOGOMODERATE"]), "title" => "Logo Moderate", "validate" => "required", "params" => array("EXT" => "png"), "info" => '<span class="info">PNG 460px X 200px</span>', "attrp" => ' class="c2"'),
-    array("type" => "text", "name" => "COLORMODERATE", "value" => $D["COLORMODERATE"], "title" => "Color Moderate", "validate" => "required", "info" => '<span class="info">E.g. (e64446) <div class="show-color"></div></span>', "attrp" => ' class="c2"', "class" => "txt-color"),
+    array("type" => "text", "name" => "COLORMODERATE", "value" => $D["COLORMODERATE"], "title" => "Color Moderate", "validate" => "required", "info" => '<span class="info">E.g. (0d9488) <div class="show-color"></div></span>', "attrp" => ' class="c2"', "class" => "txt-color"),
     array("type" => "file", "name" => "LOGODARK", "value" => array($D["LOGODARK"], $D["LOGODARK"]), "title" => "Logo Dark", "validate" => "required", "params" => array("EXT" => "png"), "info" => '<span class="info">PNG 460px X 200px</span>', "attrp" => ' class="c2"'),
-    array("type" => "text", "name" => "COLORDARK", "value" => $D["COLORDARK"], "title" => "Color Dark", "validate" => "required", "info" => '<span class="info">E.g. (e64446) <div class="show-color"></div></span>', "attrp" => ' class="c2"', "class" => "txt-color"),
+    array("type" => "text", "name" => "COLORDARK", "value" => $D["COLORDARK"], "title" => "Color Dark", "validate" => "required", "info" => '<span class="info">E.g. (0d9488) <div class="show-color"></div></span>', "attrp" => ' class="c2"', "class" => "txt-color"),
 );
 
 $arrLog = array(
